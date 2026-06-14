@@ -7,6 +7,7 @@
 - [[Vanilla-JS]]
 - [[Events-and-Payload]]
 - [[Privacy]]
+- [[Widgets]]
 - [[API-Reference]]
 
 ---
