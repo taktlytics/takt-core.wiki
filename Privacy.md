@@ -4,13 +4,14 @@ Privacy protection is built into the core of Takt, not bolted on afterwards. **N
 
 ## When an event is not sent
 
-Before any send, Takt checks three conditions **in this order**. If any is true, the event is silently dropped:
+Before any send, Takt checks four conditions **in this order**. If any is true, the event is silently dropped:
 
 - **1. Visitor opt-out** — The visitor declined measurement: `localStorage` contains `takt_ignore = '1'`.
-- **2. Do Not Track** — The browser sends the DNT header and `respectDnt` is on (default).
+- **2. Do Not Track** — The browser sends the DNT header and `respectDnt` is on (default; turn it off with `data-respect-dnt="false"` or `respectDnt: false`).
 - **3. Localhost / private IP** — The host is local or on a private network (`localhost`, `::1`, `0.0.0.0`, `*.local`, `127.*`, `10.*`, `192.168.*`, `172.16–31.*`) and `excludeLocalhost` is on (default).
+- **4. Sampling** — `sampleRate` (or `data-sample-rate`) is below 1 and this event falls outside the kept fraction.
 
-> These three guardrails are on by default. In local development, nothing is reported: that's intentional, not a bug.
+> The opt-out, DNT and localhost guardrails are on by default. In local development, nothing is reported: that's intentional, not a bug.
 
 ## Giving control to the visitor
 
@@ -41,7 +42,7 @@ function toggleTracking() {
 
 By default, Takt **strips the query string and hash** from every URL before sending — the page URL, the referrer and outbound link destinations keep only `origin + path`. A token, email or identifier slipped into `?...` or `#...` therefore never reaches analytics.
 
-In an npm integration you can tune this: `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, and `scrubUrl` replaces the logic with your own function. The snippet always strips.
+You can tune this: `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, and `scrubUrl` replaces the logic with your own function (npm). On the snippet, use `data-track-query` or `data-query-params` for the same effect.
 
 ## What Takt does not collect
 

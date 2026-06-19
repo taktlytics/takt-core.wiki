@@ -22,6 +22,7 @@ function init(options?: {
   outbound?: boolean         // default: false
   files?: boolean            // default: false
   fileExtensions?: string[]  // extensions tracked if files=true
+  tagged?: boolean           // default: false (custom events from data-takt-event)
 }): Analytics
 ```
 
@@ -41,10 +42,11 @@ function init(options?: {
 | `outbound` | `boolean` | `false` | Tracks outbound links |
 | `files` | `boolean` | `false` | Tracks downloads |
 | `fileExtensions` | `string[]` | pdf, zip, xlsx, docx, mp4 | Tracked file extensions |
+| `tagged` | `boolean` | `false` | Custom events from `data-takt-event` elements (snippet: `data-auto="tagged"`) |
 
 > By default, the **query string and hash are stripped** from every URL (page, referrer, outbound links) before sending — a token or email in `?...`/`#...` never reaches analytics. `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, `scrubUrl` replaces the logic entirely.
 
-> With the CDN snippet, init is done for you from the `data-*` attributes. You only use `init()` in an npm integration — `enabled`, `debug`, `sampleRate`, `trackQuery`, `queryParams` and `scrubUrl` are **npm-only**.
+> With the CDN snippet, init is done for you from the `data-*` attributes — including `data-enabled`, `data-respect-dnt`, `data-sample-rate`, `data-track-query` and `data-query-params`. Only `debug` and `scrubUrl` remain **npm-only**.
 
 ## `track(name, options)`
 

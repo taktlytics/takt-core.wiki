@@ -12,6 +12,8 @@ Place the script **as high as possible** in the `<head>`, before your content. T
 
 > The snippet automatically excludes localhost and private IPs, and respects Do&nbsp;Not&nbsp;Track. So in local development you won't see anything come through — that's expected.
 
+Need to sample traffic, keep specific query params, or toggle a guardrail? The base snippet reads optional `data-*` attributes (`data-sample-rate`, `data-track-query`, `data-query-params`, `data-respect-dnt`, `data-enabled`) for all of that — see [Configuration](Configuration).
+
 As soon as it loads, Takt sends a **pageview** for the current page and then tracks every navigation after that, including inside a SPA (History API). You don't need to wire anything else for basic audience measurement.
 
 ## Tracking an event

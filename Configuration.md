@@ -11,6 +11,11 @@ Takt is configured in two equivalent ways: via **`data-*` attributes** on the sn
 | `data-outbound` | Tracks clicks on outbound links (flag) | off |
 | `data-files` | Tracks file downloads (flag) | off |
 | `data-exclude-localhost="false"` | Also measures localhost / private IPs | excluded |
+| `data-enabled="false"` | Kill-switch — the tracker does nothing | enabled |
+| `data-respect-dnt="false"` | Opt out of the Do Not Track guard | respected |
+| `data-sample-rate="0.5"` | Send only this fraction (0–1) of events | `1` (all) |
+| `data-track-query` | Keep the full query string and hash | stripped |
+| `data-query-params="utm_source,utm_medium"` | Keep only these query params | none |
 
 ### Settings in detail
 
@@ -18,7 +23,8 @@ Takt is configured in two equivalent ways: via **`data-*` attributes** on the sn
 - **`data-endpoint`** — changes the URL events are posted to. Useful behind a proxy or a dedicated ingestion subdomain.
 - **`data-outbound`** / **`data-files`** — these are **flags**: their mere presence activates them, regardless of value. Just write `data-outbound` (no need for `="true"`).
 - **`data-exclude-localhost`** — enabled by default. Pass `"false"` to also measure localhost and private IPs.
-- **Do Not Track** — the snippet **always respects** the DNT header; there is no attribute to disable it. To drive this guardrail, use the npm `respectDnt` option.
+- **`data-enabled="false"`** — total kill-switch: no listener is attached and nothing is ever sent.
+- **Privacy & sampling** — the snippet respects Do Not Track and strips the query string by default. Tune these on the tag itself: `data-respect-dnt="false"` (opt out of the DNT guard), `data-sample-rate="0.5"` (send a fraction of events), `data-track-query` (keep the full query + hash), `data-query-params="utm_source,utm_medium"` (keep only an allowlist). Same semantics as the npm options below.
 
 ```html
 <script
@@ -51,20 +57,21 @@ init({
 
 `init()` creates a shared instance, fires an **automatic pageview** and wires up **SPA navigation**. Call it only once, at application startup.
 
-### npm-only options
+### Advanced options
 
-These settings have no `data-*` equivalent; they are only available in an npm integration:
+These tune privacy, sampling and autocapture. `enabled`, `sampleRate`, `trackQuery` and `queryParams` also have a snippet `data-*` form (above); `debug` and `scrubUrl` are npm-only.
 
 | Option | Type | Default | Role |
 | --- | --- | --- | --- |
 | `enabled` | `boolean` | `true` | Stops all sending when `false` (handy in staging) |
-| `debug` | `boolean` | `false` | Logs every event to the console |
+| `debug` | `boolean` | `false` | Logs every event to the console (npm-only) |
 | `sampleRate` | `number` | `1` | Samples sent events (0–1) |
 | `trackQuery` | `boolean` | `false` | Keeps the query string as-is |
 | `queryParams` | `string[]` | — | Allowlist of query params to keep |
-| `scrubUrl` | `(url) => url` | — | Custom URL scrubbing |
+| `scrubUrl` | `(url) => url` | — | Custom URL scrubbing (npm-only) |
+| `tagged` | `boolean` | `false` | Custom events from `data-takt-event` elements (snippet: `data-auto="tagged"`) |
 
-By default, **the query string and hash are stripped** from every URL before sending. The snippet always applies this scrubbing; `trackQuery`/`queryParams`/`scrubUrl` let you tune it on the npm side. See [Privacy](Privacy).
+By default, **the query string and hash are stripped** from every URL before sending. `trackQuery`/`queryParams`/`scrubUrl` (npm) or `data-track-query`/`data-query-params` (snippet) tune it. See [Privacy](Privacy).
 
 > Name mapping: `data-exclude-localhost` → `excludeLocalhost`. The semantics are identical between snippet and npm for the shared settings.
 
