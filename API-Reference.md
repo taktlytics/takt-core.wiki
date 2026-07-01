@@ -18,6 +18,7 @@ function init(options?: {
   trackQuery?: boolean       // default: false (query + hash stripped)
   queryParams?: string[]     // allowlist of params to keep
   scrubUrl?: (url: string) => string // custom URL scrubbing
+  exclude?: string[]         // path prefixes never tracked (segment-bounded)
   auto?: boolean             // default: true (auto pageview + SPA)
   outbound?: boolean         // default: false
   files?: boolean            // default: false
@@ -38,6 +39,7 @@ function init(options?: {
 | `trackQuery` | `boolean` | `false` | Keeps the query string as-is |
 | `queryParams` | `string[]` | — | Query params to keep (allowlist) |
 | `scrubUrl` | `(url) => url` | — | Custom URL-scrubbing function |
+| `exclude` | `string[]` | — | Path prefixes never tracked, e.g. `['/app','/account']` (segment-bounded) |
 | `auto` | `boolean` | `true` | Initial pageview + SPA tracking |
 | `outbound` | `boolean` | `false` | Tracks outbound links |
 | `files` | `boolean` | `false` | Tracks downloads |
@@ -46,7 +48,7 @@ function init(options?: {
 
 > By default, the **query string and hash are stripped** from every URL (page, referrer, outbound links) before sending — a token or email in `?...`/`#...` never reaches analytics. `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, `scrubUrl` replaces the logic entirely.
 
-> With the CDN snippet, init is done for you from the `data-*` attributes — including `data-enabled`, `data-respect-dnt`, `data-sample-rate`, `data-track-query` and `data-query-params`. Only `debug` and `scrubUrl` remain **npm-only**.
+> With the CDN snippet, init is done for you from the `data-*` attributes — including `data-enabled`, `data-respect-dnt`, `data-sample-rate`, `data-track-query` and `data-query-params`. Only `debug`, `scrubUrl` and `exclude` remain **npm-only**.
 
 ## `track(name, options)`
 

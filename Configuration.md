@@ -59,7 +59,7 @@ init({
 
 ### Advanced options
 
-These tune privacy, sampling and autocapture. `enabled`, `sampleRate`, `trackQuery` and `queryParams` also have a snippet `data-*` form (above); `debug` and `scrubUrl` are npm-only.
+These tune privacy, sampling and autocapture. `enabled`, `sampleRate`, `trackQuery` and `queryParams` also have a snippet `data-*` form (above); `debug`, `scrubUrl` and `exclude` are npm-only (the ≤ 1 kB minimal snippet does not carry them).
 
 | Option | Type | Default | Role |
 | --- | --- | --- | --- |
@@ -69,6 +69,7 @@ These tune privacy, sampling and autocapture. `enabled`, `sampleRate`, `trackQue
 | `trackQuery` | `boolean` | `false` | Keeps the query string as-is |
 | `queryParams` | `string[]` | — | Allowlist of query params to keep |
 | `scrubUrl` | `(url) => url` | — | Custom URL scrubbing (npm-only) |
+| `exclude` | `string[]` | — | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time; npm-only) |
 | `tagged` | `boolean` | `false` | Custom events from `data-takt-event` elements (snippet: `data-auto="tagged"`) |
 
 By default, **the query string and hash are stripped** from every URL before sending. `trackQuery`/`queryParams`/`scrubUrl` (npm) or `data-track-query`/`data-query-params` (snippet) tune it. See [Privacy](Privacy).

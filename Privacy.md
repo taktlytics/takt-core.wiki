@@ -13,6 +13,8 @@ Before any send, Takt checks four conditions **in this order**. If any is true, 
 
 > The opt-out, DNT and localhost guardrails are on by default. In local development, nothing is reported: that's intentional, not a bug.
 
+With the npm SDK and framework wrappers, `exclude` adds another lever: any page or named event whose path starts with an excluded prefix (e.g. `['/app','/account']`, segment-bounded so `/app` matches `/app` and `/app/…` but not `/application`) is never tracked. It's checked at send time, so it holds across SPA navigation. The minimal CDN snippet omits this option.
+
 ## Giving control to the visitor
 
 You can expose a "Don't track me" button that drives the opt-out. The choice is written to `localStorage` (key `takt_ignore`), so it **persists** across visits on this browser.
