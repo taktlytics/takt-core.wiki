@@ -54,7 +54,7 @@ function init(options?: {
 
 > By default, the **query string and hash are stripped** from every URL (page, referrer, outbound links) before sending, so a token or email in `?...`/`#...` never reaches analytics. `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, `scrubUrl` replaces the logic entirely. Your function also receives the `url` property of `Outbound Link: Click` and `File Download` events (origin and path), so an identifier slipped into the path of an outbound link or a file can be masked too.
 
-> With the CDN snippet, init is done for you from the `data-*` attributes — including `data-enabled`, `data-respect-dnt`, `data-sample-rate`, `data-track-query` and `data-query-params`. Only `debug`, `scrubUrl`, `exclude`, `redactRoutes`, `routeTemplates` and `routeTemplate` remain **npm-only**.
+> With the CDN snippet, init is done for you from the `data-*` attributes, including `data-enabled`, `data-respect-dnt`, `data-sample-rate`, `data-track-query` and `data-query-params`. Only `debug`, `scrubUrl`, `exclude`, `redactRoutes`, `routeTemplates` and `routeTemplate` remain **npm-only**.
 
 > The query and hash are stripped, but the path is sent as is. `redactRoutes` (since 0.10.0) masks the path of sensitive routes only; `routeTemplates` masks every path and merges the pages sharing a template. See [Privacy](Privacy#route-redaction).
 
