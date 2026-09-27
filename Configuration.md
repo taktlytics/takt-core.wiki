@@ -59,7 +59,7 @@ init({
 
 ### Advanced options
 
-These tune privacy, sampling and autocapture. `enabled`, `sampleRate`, `trackQuery` and `queryParams` also have a snippet `data-*` form (above); `debug`, `scrubUrl` and `exclude` are npm-only (the ≤ 1 kB minimal snippet does not carry them).
+These tune privacy, sampling and autocapture. `enabled`, `sampleRate`, `trackQuery` and `queryParams` also have a snippet `data-*` form (above); `debug`, `scrubUrl`, `exclude`, `redactRoutes`, `routeTemplates` and `routeTemplate` are npm-only (the ≤ 1 kB minimal snippet does not carry them).
 
 | Option | Type | Default | Role |
 | --- | --- | --- | --- |
@@ -71,10 +71,29 @@ These tune privacy, sampling and autocapture. `enabled`, `sampleRate`, `trackQue
 | `scrubUrl` | `(url) => url` | — | Custom URL scrubbing, applied to the page URL, the referrer and the `url` prop of outbound-link and file-download events (npm-only) |
 | `exclude` | `string[]` | — | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time; npm-only) |
 | `tagged` | `boolean` | `false` | Custom events from `data-takt-event` elements (snippet: `data-auto="tagged"`) |
+| `redactRoutes` | `string[]` | none | Route patterns sent in place of the real path, e.g. `['/verify/[token]']` (since 0.10.0, npm-only) |
+| `routeTemplates` | `boolean` | `false` | Sends every page as its route template (`/blog/[slug]`) instead of the real path; needs `routeTemplate` (since 0.10.0, npm-only) |
+| `routeTemplate` | `() => string \| null` | none | Returns the current route template; the framework wrappers wire it from their router (since 0.10.0, npm-only) |
 
 By default, **the query string and hash are stripped** from every URL before sending. `trackQuery`/`queryParams`/`scrubUrl` (npm) or `data-track-query`/`data-query-params` (snippet) tune it. Since 0.9.0, `scrubUrl` also receives the `url` prop of `Outbound Link: Click` and `File Download` events (origin and path). See [Privacy](Privacy).
 
 The same `trackQuery`, `queryParams` and `scrubUrl` options exist on the Node client, see [Server-side (Node)](Server-Side-Node).
+
+### Route redaction
+
+Stripping the query does not touch the **path**: `/verify/abc123` is sent as is. Since 0.10.0, two options replace real paths with route patterns:
+
+```ts
+init({
+  domain: 'example.com',
+  redactRoutes: ['/verify/[token]', '/reset/:code']
+})
+```
+
+- **`redactRoutes`** lists the sensitive routes. A matching path is sent as the pattern (`/verify/[token]`); every other page keeps its real path, so per-page stats stay intact.
+- **`routeTemplates: true`** sends **every** page as its route template (`/blog/hello` becomes `/blog/[slug]`). It needs a `routeTemplate` resolver: the core does not know your router, the framework wrappers provide it. Suited to a private app, it merges every article of a public site into a single row.
+
+Semantics, pattern syntax and the trade-off are detailed in [Privacy](Privacy#route-redaction). The Node client accepts `redactRoutes` too, plus a per-call `route`, see [Server-side (Node)](Server-Side-Node).
 
 > Name mapping: `data-exclude-localhost` → `excludeLocalhost`. The semantics are identical between snippet and npm for the shared settings.
 
