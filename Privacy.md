@@ -49,11 +49,56 @@ By default, Takt **strips the query string and hash** from every URL before send
 
 You can tune this: `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, and `scrubUrl` replaces the logic with your own function (npm). Since 0.9.0, `scrubUrl` also receives the `url` prop of `Outbound Link: Click` and `File Download` events, so an identifier in the path of a link or a file (`/invoice/42.pdf`) can be masked before it is sent. On the snippet, use `data-track-query` or `data-query-params` for the same effect.
 
+## Route redaction
+
+Stripping the query and hash leaves the **path** untouched. A route that carries a secret in the path, such as `/verify/abc123`, `/reset/9f2c…` or `/invite/abc`, therefore sends that value in clear by default. Since 0.10.0, the npm SDK and the framework wrappers offer two opt-in modes that replace the real path with the route pattern.
+
+### `redactRoutes`: only the sensitive routes
+
+```ts
+init({
+  domain: 'example.com',
+  redactRoutes: ['/verify/[token]', '/reset/:code', '/invoices/[id].pdf']
+})
+```
+
+A path matching one of the patterns is sent **as the pattern**: `/verify/abc123` becomes `/verify/[token]`. Every other path keeps its real value, so your per-page stats stay readable. The rule applies to:
+
+- the page URL of pageviews and custom events;
+- the referrer, when it comes from your own site (internal navigation);
+- the `url` of `Outbound Link: Click` and `File Download` events pointing to your own origin;
+- the path reported by 404 tracking.
+
+Patterns accept both route syntaxes:
+
+| Syntax | Examples | Matches |
+| --- | --- | --- |
+| SvelteKit, Astro, Next.js | `[token]`, `[[lang]]`, `[...rest]`, `(group)` | one segment, an optional segment, any tail, ignored group |
+| Vue Router, React Router, Angular, Solid | `:token`, `:lang?`, `*`, `**`, `:path*` | one segment, an optional segment, any tail |
+
+A parameter can share a segment with fixed text (`/invoices/[id].pdf`). Patterns are matched against the raw and the decoded path, and the value sent is the normalized pattern (`:code(\d+)` is sent as `:code`, a `(group)` segment is dropped).
+
+### `routeTemplates`: every page as a template
+
+```ts
+init({
+  domain: 'example.com',
+  routeTemplates: true,
+  routeTemplate: () => currentRoute.id
+})
+```
+
+With `routeTemplates: true`, **every** page is sent as its route template: `/blog/hello` becomes `/blog/[slug]`, `/users/42` becomes `/users/:id`. The core cannot know your router, so it needs a `routeTemplate` resolver; the framework wrappers provide one. When the resolver returns nothing (no matched route), `redactRoutes` still applies and the real path is sent otherwise. Same-origin referrers are reduced to the site origin in this mode, since their template is unknown.
+
+> **The trade-off.** `routeTemplates` suits a fully private app (a dashboard, an account area) where no path is worth reading as is. On a public site, it merges every article, product or profile into a single row: `/blog/[slug]` gets all the traffic and you can no longer tell which post performs. There, prefer `redactRoutes` on the few sensitive routes.
+
+`exclude` is still evaluated on the real path. The ≤ 1 kB CDN snippet does not support `redactRoutes` nor `routeTemplates`: use the npm SDK or a framework wrapper when a route carries a secret in its path. On the server, the Node client takes `redactRoutes` and a per-call `route`, see [Server-side (Node)](Server-Side-Node).
+
 ## What Takt does not collect
 
 - No **cookie** and no session-identifier storage.
 - No **IP address** kept on the client, no browser fingerprinting.
-- No **query string or hash** in URLs (stripped by default).
+- No **query string or hash** in URLs (stripped by default), and no secret path segment when `redactRoutes` covers the route.
 - No **personal data**: keep your [props](Events-and-Payload) anonymous and low-cardinality.
 
 > Because no personal data is processed, Takt integrates without a consent banner in most jurisdictions. Always check your own legal context.
