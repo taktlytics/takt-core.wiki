@@ -14,6 +14,8 @@ Place the script **as high as possible** in the `<head>`, before your content. T
 
 Need to sample traffic, keep specific query params, or toggle a guardrail? The base snippet reads optional `data-*` attributes (`data-sample-rate`, `data-track-query`, `data-query-params`, `data-respect-dnt`, `data-enabled`) for all of that — see [Configuration](Configuration).
 
+> The snippet strips the query and hash, but sends the path as is, and it does not support route redaction (`redactRoutes`, `routeTemplates`). If a route carries a secret in its path (`/verify/abc123`), install the npm SDK or a framework wrapper instead. See [Privacy](Privacy#route-redaction).
+
 As soon as it loads, Takt sends a **pageview** for the current page and then tracks every navigation after that, including inside a SPA (History API). You don't need to wire anything else for basic audience measurement.
 
 ## Tracking an event
