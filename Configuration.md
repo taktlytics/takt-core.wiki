@@ -68,11 +68,13 @@ These tune privacy, sampling and autocapture. `enabled`, `sampleRate`, `trackQue
 | `sampleRate` | `number` | `1` | Samples sent events (0–1) |
 | `trackQuery` | `boolean` | `false` | Keeps the query string as-is |
 | `queryParams` | `string[]` | — | Allowlist of query params to keep |
-| `scrubUrl` | `(url) => url` | — | Custom URL scrubbing (npm-only) |
+| `scrubUrl` | `(url) => url` | — | Custom URL scrubbing, applied to the page URL, the referrer and the `url` prop of outbound-link and file-download events (npm-only) |
 | `exclude` | `string[]` | — | Path prefixes never tracked, e.g. `['/app', '/account']` (segment-bounded, checked at send time; npm-only) |
 | `tagged` | `boolean` | `false` | Custom events from `data-takt-event` elements (snippet: `data-auto="tagged"`) |
 
-By default, **the query string and hash are stripped** from every URL before sending. `trackQuery`/`queryParams`/`scrubUrl` (npm) or `data-track-query`/`data-query-params` (snippet) tune it. See [Privacy](Privacy).
+By default, **the query string and hash are stripped** from every URL before sending. `trackQuery`/`queryParams`/`scrubUrl` (npm) or `data-track-query`/`data-query-params` (snippet) tune it. Since 0.9.0, `scrubUrl` also receives the `url` prop of `Outbound Link: Click` and `File Download` events (origin and path). See [Privacy](Privacy).
+
+The same `trackQuery`, `queryParams` and `scrubUrl` options exist on the Node client, see [Server-side (Node)](Server-Side-Node).
 
 > Name mapping: `data-exclude-localhost` → `excludeLocalhost`. The semantics are identical between snippet and npm for the shared settings.
 

@@ -22,11 +22,14 @@ You can expose a "Don't track me" button that drives the opt-out. The choice is 
 In an **npm integration**, use the dedicated functions:
 
 ```ts
-import { optOut, optIn } from '@vskstudio/takt-core'
+import { optOut, optIn, isOptedOut } from '@vskstudio/takt-core'
 
-optOut() // sets takt_ignore='1' — no event is sent anymore
-optIn()  // removes the flag — resumes tracking
+optOut()     // sets takt_ignore='1', no event is sent anymore
+optIn()      // removes the flag, resumes tracking
+isOptedOut() // true while the flag is set
 ```
+
+These functions need no instance: a consent banner can call them before `init()` has run, and every instance created later honours the choice. The framework wrappers re-export them, and their `useTakt()` (or `TaktService`) consent methods work before the provider has mounted.
 
 On the **snippet (CDN)** side, the global `window.takt` only exposes `track`. So drive the opt-out directly via `localStorage` — the snippet reads this key before each send:
 
@@ -42,9 +45,9 @@ function toggleTracking() {
 
 ## URL scrubbing
 
-By default, Takt **strips the query string and hash** from every URL before sending — the page URL, the referrer and outbound link destinations keep only `origin + path`. A token, email or identifier slipped into `?...` or `#...` therefore never reaches analytics.
+By default, Takt **strips the query string and hash** from every URL before sending: the page URL, the referrer and outbound link destinations keep only `origin + path`. A token, email or identifier slipped into `?...` or `#...` therefore never reaches analytics.
 
-You can tune this: `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, and `scrubUrl` replaces the logic with your own function (npm). On the snippet, use `data-track-query` or `data-query-params` for the same effect.
+You can tune this: `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, and `scrubUrl` replaces the logic with your own function (npm). Since 0.9.0, `scrubUrl` also receives the `url` prop of `Outbound Link: Click` and `File Download` events, so an identifier in the path of a link or a file (`/invoice/42.pdf`) can be masked before it is sent. On the snippet, use `data-track-query` or `data-query-params` for the same effect.
 
 ## What Takt does not collect
 
