@@ -32,6 +32,7 @@ export const takt = createServerTakt({
 | `trackQuery` | `boolean` | `false` | Keeps the query string and hash of `url` and `referrer` |
 | `queryParams` | `string[]` | none | Allowlist of query parameters to keep |
 | `scrubUrl` | `(url: string) => string` | none | Custom URL scrubbing, takes precedence over `trackQuery` / `queryParams` |
+| `redactRoutes` | `string[]` | none | Route patterns sent in place of the real path of `url` and of a same-origin `referrer`, as in the browser (since 0.10.0) |
 | `strict` | `boolean` | `false` | Throws on a network error or on any answer other than `202` |
 | `fetch` | `typeof fetch` | global `fetch` | `fetch` implementation to use (tests, custom HTTP agent) |
 
@@ -50,6 +51,7 @@ interface ServerVisitor {
 pageview(options?: {
   url?: string
   referrer?: string
+  route?: string
   visitor?: ServerVisitor
 }): Promise<void>
 
@@ -58,6 +60,7 @@ event(name: string, options?: {
   revenue?: { amount: string; currency: string }
   url?: string
   referrer?: string
+  route?: string
   visitor?: ServerVisitor
 }): Promise<void>
 ```
@@ -100,6 +103,33 @@ await takt.event('Purchase', {
 - **Errors**: by default, a network error or an answer other than `202` is swallowed, since analytics must never break your server. With `strict: true`, the promise rejects (handy in tests or in a job that should retry).
 
 > A `202` means "accepted", not "recorded": the ingest still filters crawlers.
+
+## Route redaction
+
+The query and hash of `url` are removed, but the path is sent as is. Since 0.10.0, two levers keep a secret path segment out of analytics:
+
+```ts
+const takt = createServerTakt({
+  domain: 'example.com',
+  apiKey: process.env.TAKT_API_KEY,
+  redactRoutes: ['/verify/[token]', '/reset/:code']
+})
+
+await takt.pageview({ url: 'https://example.com/verify/abc123' })
+
+app.get('/orders/:id', async (req, res) => {
+  await takt.pageview({
+    url: `https://example.com${req.originalUrl}`,
+    route: req.route.path
+  })
+  res.render('order')
+})
+```
+
+- **`redactRoutes`** takes the same patterns as the browser SDK (`[param]`, `[[optional]]`, `[...rest]`, `:param`, `:param?`, `*`). The first call above sends `https://example.com/verify/[token]`.
+- **`route`** on `pageview()` or `event()` replaces the path of that call only, typically with the route your server framework matched (`/orders/:id`). A same-origin `referrer` is then reduced to the site origin. Without `route`, `redactRoutes` applies.
+
+See [Privacy](Privacy#route-redaction) for the pattern syntax and the per-page stats trade-off.
 
 ---
 Source: [github.com/vskstudio/takt-core](https://github.com/vskstudio/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)
