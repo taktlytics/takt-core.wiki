@@ -17,7 +17,7 @@ function init(options?: {
   sampleRate?: number        // default: 1
   trackQuery?: boolean       // default: false (query + hash stripped)
   queryParams?: string[]     // allowlist of params to keep
-  scrubUrl?: (url: string) => string // custom URL scrubbing
+  scrubUrl?: (url: string) => string // page, referrer, url of outbound links and downloads
   exclude?: string[]         // path prefixes never tracked (segment-bounded)
   auto?: boolean             // default: true (auto pageview + SPA)
   outbound?: boolean         // default: false
@@ -38,7 +38,7 @@ function init(options?: {
 | `sampleRate` | `number` | `1` | Sampling (0–1) of sent events |
 | `trackQuery` | `boolean` | `false` | Keeps the query string as-is |
 | `queryParams` | `string[]` | — | Query params to keep (allowlist) |
-| `scrubUrl` | `(url) => url` | — | Custom URL-scrubbing function |
+| `scrubUrl` | `(url) => url` | — | Custom URL-scrubbing function, also applied to the `url` of `Outbound Link: Click` and `File Download` events |
 | `exclude` | `string[]` | — | Path prefixes never tracked, e.g. `['/app','/account']` (segment-bounded) |
 | `auto` | `boolean` | `true` | Initial pageview + SPA tracking |
 | `outbound` | `boolean` | `false` | Tracks outbound links |
@@ -46,7 +46,7 @@ function init(options?: {
 | `fileExtensions` | `string[]` | pdf, zip, xlsx, docx, mp4 | Tracked file extensions |
 | `tagged` | `boolean` | `false` | Custom events from `data-takt-event` elements (snippet: `data-auto="tagged"`) |
 
-> By default, the **query string and hash are stripped** from every URL (page, referrer, outbound links) before sending — a token or email in `?...`/`#...` never reaches analytics. `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, `scrubUrl` replaces the logic entirely.
+> By default, the **query string and hash are stripped** from every URL (page, referrer, outbound links) before sending, so a token or email in `?...`/`#...` never reaches analytics. `trackQuery` keeps the whole query, `queryParams` keeps only an allowlist, `scrubUrl` replaces the logic entirely. Your function also receives the `url` property of `Outbound Link: Click` and `File Download` events (origin and path), so an identifier slipped into the path of an outbound link or a file can be masked too.
 
 > With the CDN snippet, init is done for you from the `data-*` attributes — including `data-enabled`, `data-respect-dnt`, `data-sample-rate`, `data-track-query` and `data-query-params`. Only `debug`, `scrubUrl` and `exclude` remain **npm-only**.
 
@@ -83,16 +83,36 @@ Manually emits a pageview. Rarely needed: `init()` already tracks client-side na
 function pageview(): void
 ```
 
-## `optOut()` / `optIn()`
+## `optOut()` / `optIn()` / `isOptedOut()`
 
 Drive per-visitor consent. The choice is persisted in `localStorage` (`takt_ignore`).
 
 ```ts
-function optOut(): void // sets takt_ignore='1' — no event sent
-function optIn(): void  // removes the flag — resumes tracking
+function optOut(): void        // sets takt_ignore='1', no event sent
+function optIn(): void         // removes the flag, resumes tracking
+function isOptedOut(): boolean // true when the visitor refused measurement
+```
+
+Since 0.9.0, these three functions need **no instance**: they work before `init()` (a consent banner rendered first), and every instance created later honours the choice. On the server, without `localStorage`, they do nothing and `isOptedOut()` returns `false`. The instance returned by `init()` or `createTakt()` exposes the same `optOut()`, `optIn()` and `isOptedOut()` methods, backed by the same state.
+
+```ts
+import { init, isOptedOut, optIn, optOut } from '@vskstudio/takt-core'
+
+const consentBannerNeeded = !isOptedOut()
+
+function onConsentChoice(accepted: boolean) {
+  if (accepted) optIn()
+  else optOut()
+}
+
+init({ domain: 'example.com' })
 ```
 
 See [Privacy](Privacy) for the exact order of the guardrails.
+
+## `@vskstudio/takt-core/server`
+
+A separate Node entry, `createServerTakt()`, sends pageviews and events server to server. It is documented on its own page: [Server-side (Node)](Server-Side-Node).
 
 ## Global `window.takt`
 
