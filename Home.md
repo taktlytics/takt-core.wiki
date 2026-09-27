@@ -13,6 +13,7 @@ Takt is **lightweight, privacy-first** web analytics: a script under one kilobyt
 - **[Installation](Installation)** — CDN, npm or queue: pick your integration method.
 - **[Configuration](Configuration)** — Every `data-*` option of the snippet and of `init()`.
 - **[Events & payload](Events-and-Payload)** — The exact format posted to ingestion, key by key.
+- **[Server-side (Node)](Server-Side-Node)**: `@vskstudio/takt-core/server`, pageviews and events sent from your backend.
 
 > Takt is not open source on the server side, but the integration snippet documented here is public: you can audit it line by line before embedding it.
 

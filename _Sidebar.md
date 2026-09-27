@@ -8,6 +8,7 @@
 - [[Events-and-Payload]]
 - [[Privacy]]
 - [[Widgets]]
+- [[Server-Side-Node]]
 - [[API-Reference]]
 
 ---
