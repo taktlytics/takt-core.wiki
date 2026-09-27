@@ -1,6 +1,6 @@
 # Vanilla JS
 
-[`@vskstudio/takt-core`](https://github.com/vskstudio/takt-core) is the framework-agnostic core every wrapper builds on. Fully typed, dependency-free, **SSR-safe**, it works in any bundler — and ships the CDN snippet too.
+[`@vskstudio/takt-core`](https://github.com/taktlytics/takt-core) is the framework-agnostic core every wrapper builds on. Fully typed, dependency-free, **SSR-safe**, it works in any bundler — and ships the CDN snippet too.
 
 ```bash
 pnpm add @vskstudio/takt-core
@@ -62,7 +62,7 @@ No bundler? The same package ships a ready-to-use script — a single tag in the
 
 On the snippet side, only `window.takt(...)` (the `track` function) is exposed — see [Installation](Installation) for the queue shim and [API reference](API-Reference) for the global.
 
-> Source on GitHub: [github.com/vskstudio/takt-core](https://github.com/vskstudio/takt-core) · package on npm: [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core).
+> Source on GitHub: [github.com/taktlytics/takt-core](https://github.com/taktlytics/takt-core) · package on npm: [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core).
 
 ---
-Source: [github.com/vskstudio/takt-core](https://github.com/vskstudio/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)
+Source: [github.com/taktlytics/takt-core](https://github.com/taktlytics/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)

@@ -68,4 +68,4 @@ Revenue is **validated**: the amount must match `\d+(\.\d{1,2})?` (integer or up
 - [Privacy](Privacy) — when an event is **not** sent.
 
 ---
-Source: [github.com/vskstudio/takt-core](https://github.com/vskstudio/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)
+Source: [github.com/taktlytics/takt-core](https://github.com/taktlytics/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)

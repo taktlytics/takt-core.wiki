@@ -12,4 +12,4 @@
 - [[API-Reference]]
 
 ---
-React · Vue · Svelte wrappers: see the [docs site](https://github.com/vskstudio/takt-core).
+React · Vue · Svelte wrappers: see the [docs site](https://github.com/taktlytics/takt-core).

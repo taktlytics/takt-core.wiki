@@ -18,4 +18,4 @@ Takt is **lightweight, privacy-first** web analytics: a script under one kilobyt
 > Takt is not open source on the server side, but the integration snippet documented here is public: you can audit it line by line before embedding it.
 
 ---
-Source: [github.com/vskstudio/takt-core](https://github.com/vskstudio/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)
+Source: [github.com/taktlytics/takt-core](https://github.com/taktlytics/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)

@@ -47,12 +47,12 @@ All `init()` options are detailed in the [configuration](Configuration).
 Using React, Vue or Svelte? Rather than driving the core by hand, reach for the dedicated wrapper — component, hooks/composables, directive/action and web component included, all **SSR-safe**:
 
 <ul>
-  <li>[React](/en/docs/wrappers/react) — [`@vskstudio/takt-react`](https://github.com/vskstudio/takt-react) (provider, hooks, `<TaktEvent>`).</li>
-  <li>[Vue](/en/docs/wrappers/vue) — [`@vskstudio/takt-vue`](https://github.com/vskstudio/takt-vue) (component, composable, directive, plugin).</li>
-  <li>[Svelte](/en/docs/wrappers/svelte) — [`@vskstudio/takt-svelte`](https://github.com/vskstudio/takt-svelte) (component, `use:taktEvent` action).</li>
+  <li>[React](/en/docs/wrappers/react) — [`@vskstudio/takt-react`](https://github.com/taktlytics/takt-react) (provider, hooks, `<TaktEvent>`).</li>
+  <li>[Vue](/en/docs/wrappers/vue) — [`@vskstudio/takt-vue`](https://github.com/taktlytics/takt-vue) (component, composable, directive, plugin).</li>
+  <li>[Svelte](/en/docs/wrappers/svelte) — [`@vskstudio/takt-svelte`](https://github.com/taktlytics/takt-svelte) (component, `use:taktEvent` action).</li>
 </ul>
 
-Each builds on [`@vskstudio/takt-core`](https://github.com/vskstudio/takt-core) and exposes an `/element` subpath for the `<takt-analytics>` web component, usable even outside your framework.
+Each builds on [`@vskstudio/takt-core`](https://github.com/taktlytics/takt-core) and exposes an `/element` subpath for the `<takt-analytics>` web component, usable even outside your framework.
 
 ## Queue (calls before load)
 
@@ -67,4 +67,4 @@ Because the script is loaded with `defer`, it may not be ready when your code ca
 > With the CDN snippet, this queue is already handled for you: you can call `window.takt(...)` immediately. This shim is only useful if you load the script in a custom way.
 
 ---
-Source: [github.com/vskstudio/takt-core](https://github.com/vskstudio/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)
+Source: [github.com/taktlytics/takt-core](https://github.com/taktlytics/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)

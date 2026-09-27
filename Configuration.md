@@ -98,4 +98,4 @@ Semantics, pattern syntax and the trade-off are detailed in [Privacy](Privacy#ro
 > Name mapping: `data-exclude-localhost` → `excludeLocalhost`. The semantics are identical between snippet and npm for the shared settings.
 
 ---
-Source: [github.com/vskstudio/takt-core](https://github.com/vskstudio/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)
+Source: [github.com/taktlytics/takt-core](https://github.com/taktlytics/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)

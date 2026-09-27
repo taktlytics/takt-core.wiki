@@ -104,4 +104,4 @@ With `routeTemplates: true`, **every** page is sent as its route template: `/blo
 > Because no personal data is processed, Takt integrates without a consent banner in most jurisdictions. Always check your own legal context.
 
 ---
-Source: [github.com/vskstudio/takt-core](https://github.com/vskstudio/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)
+Source: [github.com/taktlytics/takt-core](https://github.com/taktlytics/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)

@@ -134,4 +134,4 @@ window.takt('Purchase', { revenue: { amount: '29', currency: 'EUR' } })
 > The global does **not** expose `optOut`/`optIn`/`pageview`. On the snippet side, opt-out is driven directly via `localStorage` (key `takt_ignore`) — see [Privacy](Privacy). The pageview is automatic (initial + SPA navigation).
 
 ---
-Source: [github.com/vskstudio/takt-core](https://github.com/vskstudio/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)
+Source: [github.com/taktlytics/takt-core](https://github.com/taktlytics/takt-core) · npm [`@vskstudio/takt-core`](https://www.npmjs.com/package/@vskstudio/takt-core)
